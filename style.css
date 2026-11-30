@@ -1,0 +1,557 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --hour-height: 60px;
+}
+
+html[data-theme="default"] {
+  --hour-height: 60px;
+
+  /* Colori Categorie (Default Alpha) */
+  --color-study: #4a7c9e;
+  --color-work: #5a6b7d;
+  --color-sport: #3d7a5a;
+  --color-creativity: #8a6d9e;
+  --color-freetime: #c47a3e;
+  --color-meal: #b0b0b0;
+  --color-health: #a04a4a;
+  --color-rest: #9a9a9a;
+
+  /* TEMA ALPHA - Colori Base */
+  --background-page: #f5f5f7;
+  --background-days: white;
+  --primary-text-color: #1d1d1f;
+  --secondary-text-color: #666;
+  --tertiary-text-color: #999;
+  --primary-outline-color: #d0d0d0;
+  --grid-lines-color: #d0d0d0;
+  --clock-line-color: #e63946;
+  --current-day-background: #ffffff;
+
+  /* TEMA ALPHA - Font */
+  --big-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --medium-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --small-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --hour-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* TEMA ALPHA - Forme e Bordi */
+  --border-radius: 12px;
+  --primary-outline-thickness: 1px;
+  --shadows: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* TEMA ALPHA - Bottoni e Blocchi */
+  --buttons-text-color: white;
+  --buttons-color: #1d1d1f;
+  --block-text-color: white;
+  --hours-text-color: #999;
+  --delete-button-color: #a04a4a;
+  --delete-button-text-color: white;
+  --day-button-color: white;
+  --day-button-text-color: #1d1d1f;
+  --cancel-button-color: #eee;
+  --cancel-button-text-color: #1d1d1f;
+}
+
+html[data-theme="pastel"] {
+  --hour-height: 60px;
+
+  --color-study: rgb(164, 234, 230);
+  --color-work: rgb(180, 202, 238);
+  --color-sport: rgb(77, 129, 179);
+  --color-creativity: rgb(149, 219, 214);
+  --color-freetime: rgb(142, 171, 230);
+  --color-meal: rgb(235, 215, 193);
+  --color-health: rgb(243, 200, 210);
+  --color-rest: rgb(51, 132, 219);
+
+  --background-page: #f4f6f9;
+  --background-days: #ffffff;
+  --primary-text-color: #2b3a4a;
+  --secondary-text-color: #6b7c8d;
+  --tertiary-text-color: #9aa8b6;
+  --primary-outline-color: #dce4ed;
+  --grid-lines-color: #e6ecf2;
+  --clock-line-color: rgb(51, 132, 219);
+  --current-day-background: #ffffff;
+
+  --big-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --medium-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --small-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --hour-text-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  --border-radius: 12px;
+  --primary-outline-thickness: 1px;
+  --shadows: 0 4px 12px rgba(43, 58, 74, 0.08);
+
+  --buttons-text-color: #ffffff;
+  --buttons-color: #2b3a4a;
+  --block-text-color: #ffffff;
+  --hours-text-color: #9aa8b6;
+  --delete-button-color: #e63946;
+  --delete-button-text-color: #ffffff;
+  --day-button-color: #2b3a4a;
+  --day-button-text-color: #ffffff;
+  --cancel-button-color: #e6ecf2;
+  --cancel-button-text-color: #2b3a4a;
+}
+
+.cat-study { background: var(--color-study); }
+.cat-work { background: var(--color-work); }
+.cat-sport { background: var(--color-sport); }
+.cat-creativity { background: var(--color-creativity); }
+.cat-freetime { background: var(--color-freetime); }
+.cat-meal { background: var(--color-meal); }
+.cat-health { background: var(--color-health); }
+.cat-rest { background: var(--color-rest); }
+
+body {
+  font-family: var(--medium-text-font);
+  background: var(--background-page);
+  color: var(--primary-text-color);
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: 60px repeat(7, 1fr);
+    gap: 8px;
+}
+
+.day-column {
+    background-color: var(--background-days);
+    border-radius: var(--border-radius);
+    padding: 8px;
+    min-height: 1100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.day-column h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--secondary-text-color);
+    font-family: var(--big-text-font);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.day-body {
+    position: relative;
+    flex: 1;
+    background-image: repeating-linear-gradient(
+      to bottom, 
+      var(--grid-lines-color) 0, 
+      var(--grid-lines-color) 1px, 
+      transparent 1px, 
+      transparent var(--hour-height)
+    );
+}
+
+.block {
+    position: absolute;
+    overflow: hidden;
+    left: 0.3px;
+    right: 0.3px;
+    border-radius: calc(var(--border-radius) / 2);
+    color: var(--block-text-color);
+    font-size: 0.75rem;
+    padding: 4px 6px;
+}
+
+.time-column {
+    display: flex; 
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: right;
+    margin-bottom: 8px;
+}
+
+.time-header {
+    height: 20px;
+    margin-bottom: 8px;
+}
+
+.time-column span {
+    font-size: 0.7rem;
+    color: var(--hours-text-color);
+    font-family: var(--hour-text-font);
+    font-variant-numeric: tabular-nums;
+    height: var(--hour-height);
+}
+
+header {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#add-btn, #theme-btn, #mode-btn, #settings-btn, #index-btn, #reset-btn, #grid-start-select {
+  background: var(--buttons-color);
+  color: var(--buttons-text-color);
+  border: none;
+  border-radius: calc(var(--border-radius) / 2);
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-family: var(--medium-text-font);
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+#form-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#form-overlay[hidden] {
+  display: none;
+}
+
+#form-panel {
+  background: var(--background-days);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--primary-text-color);
+}
+
+#form-panel h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  font-family: var(--big-text-font);
+}
+
+#form-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--secondary-text-color);
+  font-family: var(--small-text-font);
+}
+
+#form-panel input,
+#form-panel select {
+  padding: 8px;
+  border: var(--primary-outline-thickness) solid var(--primary-outline-color);
+  border-radius: calc(var(--border-radius) / 2);
+  font-size: 0.9rem;
+  font-family: var(--medium-text-font);
+  background: var(--background-page);
+  color: var(--primary-text-color);
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.form-actions button {
+  padding: 8px 16px;
+  border-radius: calc(var(--border-radius) / 2);
+  border: none;
+  font-size: 0.85rem;
+  font-family: var(--small-text-font);
+  cursor: pointer;
+}
+
+#cancel-btn {
+  background: var(--cancel-button-color);
+  color: var(--cancel-button-text-color);
+}
+
+#save-btn {
+  background: var(--buttons-color);
+  color: var(--buttons-text-color);
+}
+
+#duplicate-btn {
+  background: var(--color-study);
+  color: var(--block-text-color);
+  margin-right: 8px;
+}
+
+#delete-btn {
+  background: var(--delete-button-color);
+  color: var(--delete-button-text-color);
+  margin-right: auto;
+}
+
+.grid-wrapper {
+  overflow: auto;
+  height: calc(100vh - 70px);
+}
+
+.time-column {
+  position: sticky;
+  left: 0;
+  background: var(--background-page); 
+  z-index: 10;
+  height: 100%;
+}
+
+.day-column h2 {
+  position: sticky;
+  top: 0;
+  background: var(--background-days); 
+  z-index: 5;
+  padding: 8px 0;
+  margin-bottom: 0;
+}
+
+#day-selector {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #day-selector {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 16px 16px;
+    overflow-x: auto;
+  }
+
+  .day-btn {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: var(--primary-outline-thickness) solid var(--primary-outline-color);
+    background: var(--day-button-color);
+    color: var(--day-button-text-color);
+    font-size: 0.8rem;
+    font-family: var(--small-text-font);
+  }
+  
+  .day-btn.active {
+    background: var(--buttons-color);
+    color: var(--buttons-text-color);
+    border-color: var(--buttons-color);
+  }
+
+  #grid {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 0;
+  }
+
+  .time-column {
+    width: 50px; 
+    flex-shrink: 0;
+  }
+
+  .day-column {
+    display: none;
+    width: calc(100% - 50px);
+    flex-shrink: 0;
+    min-height: auto;
+  }
+
+  .day-column.active {
+    display: flex;
+  }
+}
+
+#grid-start-select {
+  margin-left: 8px;
+}
+
+.current-time-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--clock-line-color);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.current-time-line::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  background-color: var(--clock-line-color);
+  border-radius: 50%;
+}
+
+.day-column.is-today {
+  border: var(--primary-outline-thickness) solid var(--primary-outline-color);
+  box-shadow: var(--shadows);
+}
+
+.day-column.is-today h2 {
+  color: var(--primary-text-color);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .day-column.is-today {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-actions {
+    justify-content: center;
+  }
+  
+  .form-actions button {
+    flex: 1;
+    min-width: 100px;
+  }
+}
+
+.timer {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.6rem;
+  opacity: 0.9;
+  font-weight: 600;
+  text-align: right;
+  color: var(--block-text-color);
+  font-family: var(--small-text-font);
+}
+
+#grid.single-day-view {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 0;
+}
+
+#grid.single-day-view .time-column {
+  width: 60px;
+  flex-shrink: 0;
+}
+
+#grid.single-day-view .day-column {
+  display: none;
+  width: calc(100% - 60px);
+  min-height: auto;
+}
+
+#grid.single-day-view .day-column.active {
+  display: flex;
+}
+
+#theme-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#theme-overlay[hidden] {
+  display: none;
+}
+
+#theme-panel {
+  background: var(--background-days);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--primary-text-color);
+}
+
+#theme-panel h2 {
+  font-size: 1.1rem;
+  font-family: var(--big-text-font);
+}
+
+#theme-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.theme-card {
+  cursor: pointer;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--primary-outline-color);
+  overflow: hidden;
+  background: var(--background-page);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.theme-card:hover {
+  transform: translateY(-2px);
+}
+
+.theme-card.active {
+  border-color: var(--buttons-color);
+  box-shadow: var(--shadows);
+}
+
+.theme-card .theme-preview {
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+}
+
+.theme-card .theme-preview .preview-bar {
+  width: 80%;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.theme-card .theme-preview .preview-bar.primary {
+  width: 60%;
+}
+
+.theme-card .theme-name {
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  text-align: center;
+  font-family: var(--small-text-font);
+  color: var(--primary-text-color);
+  background: var(--background-days);
+  border-top: 1px solid var(--primary-outline-color);
+}
+
+#categories-settings-info h1,
+#text-color-settings-info h1 {
+  color: var(--primary-text-color);
+  font-size: 1.5rem;
+}
+
+#categories-settings-info h2,
+#text-color-settings-info h2 {
+  color: var(--secondary-text-color);
+  font-size: 1.1rem;
+}
+
+#categories-settings-info label,
+#text-color-settings-info label {
+  color: var(--tertiary-text-color);
+  font-size: smaller;
+}

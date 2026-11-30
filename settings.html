@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'default';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const customVars = JSON.parse(localStorage.getItem('customVariables') || '{}');
+        for (const [name, value] of Object.entries(customVars)) {
+            document.documentElement.style.setProperty(name, value);
+        }
+    </script>
+    <title>Settings</title>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <main>
+        <div id="categories-settings-info">
+            <h1>Colori Categorie</h1>
+            <h2>Personalizza i colori dei blocchi di una determinata categoria</h2>
+            <label for="--color-study">Studio</label>
+            <input type="color" id="--color-study" name="--color-study">
+            <label for="--color-work">Lavoro</label>
+            <input type="color" id="--color-work" name="--color-work">
+            <label for="--color-sport">Sport</label>
+            <input type="color" id="--color-sport" name="--color-sport">
+            <label for="--color-creativity">Creatività</label>
+            <input type="color" id="--color-creativity" name="--color-creativity">
+            <label for="--color-freetime">Tempo Libero</label>
+            <input type="color" id="--color-freetime" name="--color-freetime">
+            <label for="--color-meal">Pasto</label>
+            <input type="color" id="--color-meal" name="--color-meal">
+            <label for="--color-health">Salute</label>
+            <input type="color" id="--color-health" name="--color-health">
+            <label for="--color-rest">Riposo</label>
+            <input type="color" id="--color-rest" name="--color-rest">
+        </div>
+        <hr>
+        <div id="text-color-settings-info">
+            <h1>Colori Testo</h1>
+            <h2>Personalizza i colori del testo</h2>
+            <label for="--primary-text-color">Primario</label>
+            <input type="color" id="--primary-text-color" name="--primary-text-color">
+            <label for="--secondary-text-color">Secondario</label>
+            <input type="color" id="--secondary-text-color" name="--secondary-text-color">
+            <label for="--tertiary-text-color">Terziario</label>
+            <input type="color" id="--tertiary-text-color" name="--tertiary-text-color">
+            <label for="--buttons-text-color">Pulsanti</label>
+            <input type="color" id="--buttons-text-color" name="--buttons-text-color">
+            <label for="--block-text-color">Blocchi</label>
+            <input type="color" id="--block-text-color" name="--block-text-color">
+            <label for="--hours-text-color">Ore</label>
+            <input type="color" id="--hours-text-color" name="--hours-text-color">
+            <label for="--delete-button-text-color">Pulsante Cancella</label>
+            <input type="color" id="--delete-button-text-color" name="--delete-button-text-color">
+            <label for="--day-button-text-color">Pulsante Giorno</label>
+            <input type="color" id="--day-button-text-color" name="--day-button-text-color">
+            <label for="--cancel-button-text-color">Pulsante Annulla</label>
+            <input type="color" id="--cancel-button-text-color" name="--cancel-button-text-color">
+        </div>
+        <hr>
+        <button id="index-btn">Esci</button>
+        <button id="reset-btn">Reset</button>
+    </main>
+    <script src="settings.js"></script>
+</body>

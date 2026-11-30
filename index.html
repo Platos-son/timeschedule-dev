@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'default';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const customVars = JSON.parse(localStorage.getItem('customVariables') || '{}');
+        for (const [name, value] of Object.entries(customVars)) {
+            document.documentElement.style.setProperty(name, value);
+        }
+    </script>
+    <title>My TimeSchedule</title>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <main>
+        <header>
+            <button id="add-btn">+ Aggiungi</button>
+            <button id="theme-btn">Tema</button>
+            <button id="mode-btn">Modalità</button>
+            <button id="settings-btn">Impostazioni</button>
+            <select id="grid-start-select">
+                <option value="5">05:00</option>
+                <option value="6">06:00</option>
+                <option value="7" selected>07:00</option>
+                <option value="8">08:00</option>
+                <option value="9">09:00</option>
+            </select>
+        </header>
+        <div id="day-selector">
+            <button class="day-btn" data-day="monday">Lun</button>
+            <button class="day-btn" data-day="tuesday">Mar</button>
+            <button class="day-btn" data-day="wednesday">Mer</button>
+            <button class="day-btn" data-day="thursday">Gio</button>
+            <button class="day-btn" data-day="friday">Ven</button>
+            <button class="day-btn" data-day="saturday">Sab</button>
+            <button class="day-btn" data-day="sunday">Dom</button>
+        </div>
+        <div class="grid-wrapper">
+        <div id="grid">
+            <div class="time-column">
+                <div class="time-header"></div>
+            </div>
+            <section class="day-column" data-day="monday">
+                <h2>Lunedì</h2>
+                <div class="day-body"></div>
+            </section>
+            <section class="day-column" data-day="tuesday">
+                <h2>Martedì</h2>
+                <div class="day-body"></div>
+            </section>
+            <section class="day-column" data-day="wednesday">
+                <h2>Mercoledì</h2>
+                <div class="day-body"></div>
+            </section>
+            <section class="day-column" data-day="thursday">
+                <h2>Giovedì</h2>
+                <div class="day-body"></div>
+            </section>
+            <section class="day-column" data-day="friday">
+                <h2>Venerdì</h2>
+                <div class="day-body"></div>
+            </section>
+            <section class="day-column" data-day="saturday">
+                <h2>Sabato</h2>
+                <div class="day-body"></div>
+            </section>
+            <section class="day-column" data-day="sunday">
+                <h2>Domenica</h2>
+                <div class="day-body"></div>
+            </section>
+        </div>
+        </div>
+    </main>
+    <div id="form-overlay" hidden>
+        <div id="form-panel">
+            <h2>Nuova attività</h2>
+            <label>Nome <input type="text" id="input-name"></label>
+            <label>Giorno
+              <select id="input-day">
+                <option value="monday">Lunedì</option>
+                <option value="tuesday">Martedì</option>
+                <option value="wednesday">Mercoledì</option>
+                <option value="thursday">Giovedì</option>
+                <option value="friday">Venerdì</option>
+                <option value="saturday">Sabato</option>
+                <option value="sunday">Domenica</option>
+              </select>
+            </label>
+            <label>Inizio <input type="time" id="input-start"></label>
+            <label>Fine <input type="time" id="input-end"></label>
+            <label>Categoria
+              <select id="input-category">
+                <option value="study">Studio</option>
+                <option value="work">Lavoro</option>
+                <option value="sport">Sport</option>
+                <option value="creativity">Creatività</option>
+                <option value="freetime">Tempo Libero</option>
+                <option value="meal">Pasto</option>
+                <option value="health">Salute</option>
+                <option value="rest">Riposo</option>
+              </select>
+            </label>
+            <div class="form-actions">
+                <button id="duplicate-btn" hidden>Duplica</button>
+                <button id="delete-btn" hidden>Elimina</button>
+                <button id="cancel-btn">Annulla</button>
+                <button id="save-btn">Salva</button>
+            </div>
+        </div>
+    </div>
+    <div id="theme-overlay" hidden>
+        <div id="theme-panel">
+            <h2>Scegli un tema</h2>
+            <div id="theme-cards"></div>
+            <div class="form-actions">
+                <button id="theme-close-btn">Chiudi</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
